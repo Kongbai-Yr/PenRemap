@@ -1,169 +1,134 @@
 <?xml version="1.0" encoding="utf-8"?>
-<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
     android:id="@+id/main"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="@drawable/bg_gradient">
+    android:background="#F6F7FB">
 
-    <ScrollView
+    <LinearLayout
         android:layout_width="match_parent"
-        android:layout_height="match_parent">
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="20dp">
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="触控笔改键"
+            android:textSize="26sp"
+            android:textStyle="bold"
+            android:textColor="#111827" />
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="4dp"
+            android:text="小米灵感触控笔二代 · 按应用配置"
+            android:textSize="13sp"
+            android:textColor="#6B7280" />
 
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
+            android:layout_marginTop="20dp"
+            android:background="#FFFFFF"
             android:orientation="vertical"
-            android:padding="20dp"
-            android:paddingBottom="120dp">
+            android:padding="16dp">
 
             <TextView
+                android:id="@+id/tvStatus"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="PenRemap"
-                android:textSize="32sp"
+                android:text="模块状态：未检测"
+                android:textSize="16sp"
                 android:textStyle="bold"
                 android:textColor="#111827" />
+
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="4dp"
-                android:text="灵感触控笔二代 · 按应用改键"
-                android:textSize="14sp"
+                android:text="后端 Hook 写好后这里显示 LSPosed 是否激活"
+                android:textSize="12sp"
                 android:textColor="#6B7280" />
+        </LinearLayout>
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="12dp"
+            android:background="#FFFFFF"
+            android:gravity="center_vertical"
+            android:orientation="horizontal"
+            android:padding="16dp">
 
             <LinearLayout
-                android:layout_width="match_parent"
+                android:layout_width="0dp"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="20dp"
-                android:background="@drawable/glass_card"
-                android:elevation="4dp"
-                android:orientation="vertical"
-                android:padding="18dp">
+                android:layout_weight="1"
+                android:orientation="vertical">
 
                 <TextView
-                    android:id="@+id/tvStatus"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:text="● 模块已激活"
+                    android:text="改键总开关"
                     android:textSize="16sp"
-                    android:textColor="#16A34A" />
+                    android:textStyle="bold"
+                    android:textColor="#111827" />
 
-                <LinearLayout
-                    android:layout_width="match_parent"
+                <TextView
+                    android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:layout_marginTop="16dp"
-                    android:gravity="center_vertical"
-                    android:orientation="horizontal">
-
-                    <TextView
-                        android:layout_width="0dp"
-                        android:layout_height="wrap_content"
-                        android:layout_weight="1"
-                        android:text="总开关"
-                        android:textSize="16sp"
-                        android:textColor="#111827" />
-                    <Switch
-                        android:id="@+id/swMaster"
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content" />
-                </LinearLayout>
-
-                <LinearLayout
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:layout_marginTop="16dp"
-                    android:gravity="center_vertical"
-                    android:orientation="horizontal">
-
-                    <TextView
-                        android:layout_width="0dp"
-                        android:layout_height="wrap_content"
-                        android:layout_weight="1"
-                        android:text="长按判定"
-                        android:textSize="16sp"
-                        android:textColor="#111827" />
-                    <TextView
-                        android:id="@+id/tvLongPress"
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:text="400ms"
-                        android:textSize="16sp"
-                        android:textColor="#2563EB" />
-                </LinearLayout>
-                <SeekBar
-                    android:id="@+id/sbLongPress"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:layout_marginTop="8dp"
-                    android:max="550" />
+                    android:text="关掉后笔恢复系统默认"
+                    android:textSize="12sp"
+                    android:textColor="#6B7280" />
             </LinearLayout>
 
-            <Button
-                android:backgroundTint="@null"
-                android:id="@+id/btnApps"
-                android:layout_width="match_parent"
-                android:layout_height="56dp"
-                android:layout_marginTop="16dp"
-                android:background="@drawable/glass_card"
-                android:elevation="4dp"
-                android:text="应用列表"
-                android:textColor="#111827"
-                android:textSize="16sp" />
-            <Button
-                android:backgroundTint="@null"
-                android:id="@+id/btnGlobal"
-                android:layout_width="match_parent"
-                android:layout_height="56dp"
-                android:layout_marginTop="12dp"
-                android:background="@drawable/glass_card"
-                android:elevation="4dp"
-                android:text="全局默认"
-                android:textColor="#111827"
-                android:textSize="16sp" />
+            <Switch
+                android:id="@+id/swMaster"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:checked="true" />
         </LinearLayout>
-    </ScrollView>
 
-    <LinearLayout
-        android:layout_width="match_parent"
-        android:layout_height="72dp"
-        android:layout_gravity="bottom"
-        android:layout_marginStart="24dp"
-        android:layout_marginEnd="24dp"
-        android:layout_marginBottom="20dp"
-        android:background="@drawable/glass_pill"
-        android:elevation="12dp"
-        android:gravity="center"
-        android:orientation="horizontal"
-        android:padding="8dp">
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="12dp"
+            android:background="#FFFFFF"
+            android:orientation="vertical"
+            android:padding="16dp">
 
-        <TextView
-            android:id="@+id/navHome"
-            android:layout_width="0dp"
-            android:layout_height="match_parent"
-            android:layout_weight="1"
-            android:background="@drawable/nav_selected"
-            android:gravity="center"
-            android:text="首页"
-            android:textColor="#111827"
-            android:textSize="15sp"
-            android:textStyle="bold" />
-        <TextView
-            android:id="@+id/navApps"
-            android:layout_width="0dp"
-            android:layout_height="match_parent"
-            android:layout_weight="1"
-            android:gravity="center"
-            android:text="应用"
-            android:textColor="#4B5563"
-            android:textSize="15sp" />
-        <TextView
-            android:id="@+id/navGlobal"
-            android:layout_width="0dp"
-            android:layout_height="match_parent"
-            android:layout_weight="1"
-            android:gravity="center"
-            android:text="全局"
-            android:textColor="#4B5563"
-            android:textSize="15sp" />
+            <TextView
+                android:id="@+id/tvLongPress"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="长按判定时间：400ms"
+                android:textSize="16sp"
+                android:textStyle="bold"
+                android:textColor="#111827" />
+
+            <SeekBar
+                android:id="@+id/sbLongPress"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="12dp"
+                android:max="550"
+                android:progress="150" />
+        </LinearLayout>
+
+        <Button
+            android:id="@+id/btnApps"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="20dp"
+            android:text="应用列表" />
+
+        <Button
+            android:id="@+id/btnGlobal"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:text="全局默认" />
     </LinearLayout>
-</FrameLayout>
+</ScrollView>
