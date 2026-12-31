@@ -41,7 +41,7 @@ public class MainActivity extends AppCompatActivity {
         swMaster.setChecked(prefs.getBoolean("enabled", true));
         int longPressMs = prefs.getInt("longPressMs", 400);
         sbLongPress.setProgress(longPressMs - 250);
-        tvLongPress.setText("长按判定时间：" + longPressMs + "ms");
+        tvLongPress.setText(longPressMs + "ms");
 
         swMaster.setOnCheckedChangeListener((button, checked) -> {
             prefs.edit().putBoolean("enabled", checked).apply();
@@ -51,7 +51,7 @@ public class MainActivity extends AppCompatActivity {
         sbLongPress.setOnSeekBarChangeListener(new SeekBar.OnSeekBarChangeListener() {
             @Override
             public void onProgressChanged(SeekBar seekBar, int progress, boolean fromUser) {
-                tvLongPress.setText("长按判定时间：" + (progress + 250) + "ms");
+                tvLongPress.setText((progress + 250) + "ms");
             }
 
             @Override
@@ -67,6 +67,14 @@ public class MainActivity extends AppCompatActivity {
         btnApps.setOnClickListener(v ->
                 startActivity(new Intent(this, AppListActivity.class)));
         btnGlobal.setOnClickListener(v -> {
+            Intent intent = new Intent(this, AppConfigActivity.class);
+            intent.putExtra("label", "全局默认");
+            intent.putExtra("pkg", "global");
+            startActivity(intent);
+        });
+        findViewById(R.id.navApps).setOnClickListener(v ->
+                startActivity(new Intent(this, AppListActivity.class)));
+        findViewById(R.id.navGlobal).setOnClickListener(v -> {
             Intent intent = new Intent(this, AppConfigActivity.class);
             intent.putExtra("label", "全局默认");
             intent.putExtra("pkg", "global");
