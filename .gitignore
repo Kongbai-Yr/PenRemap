@@ -13,3 +13,8 @@
 .externalNativeBuild
 .cxx
 local.properties
+# 签名打包输出
+/app/debug/
+/app/release/
+*.jks
+*.keystore
