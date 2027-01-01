@@ -1,5 +1,6 @@
 package com.kongbai.penremap;
 
+import android.graphics.Color;
 import android.content.Intent;
 import android.content.SharedPreferences;
 import android.os.Bundle;
@@ -18,6 +19,7 @@ import androidx.core.view.WindowInsetsCompat;
 public class MainActivity extends AppCompatActivity {
 
     private SharedPreferences prefs;
+    private TextView tvStatus;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -31,6 +33,7 @@ public class MainActivity extends AppCompatActivity {
         });
 
         prefs = getSharedPreferences("penremap", MODE_PRIVATE);
+        tvStatus = findViewById(R.id.tvStatus);
 
         Switch swMaster = findViewById(R.id.swMaster);
         SeekBar sbLongPress = findViewById(R.id.sbLongPress);
@@ -72,5 +75,23 @@ public class MainActivity extends AppCompatActivity {
             intent.putExtra("pkg", "global");
             startActivity(intent);
         });
+    }
+
+    @Override
+    protected void onResume() {
+        super.onResume();
+        updateModuleStatus();
+    }
+
+    private void updateModuleStatus() {
+        long last = prefs.getLong("lastHeartbeat", 0);
+        long age = System.currentTimeMillis() - last;
+        if (last > 0 && age < 90000) {
+            tvStatus.setText("模块状态：已激活");
+            tvStatus.setTextColor(Color.parseColor("#16A34A"));
+        } else {
+            tvStatus.setText("模块状态：未激活（请在 LSPosed 启用并勾选系统框架后重启）");
+            tvStatus.setTextColor(Color.parseColor("#DC2626"));
+        }
     }
 }

@@ -45,10 +45,11 @@ public class PenRemapHook implements IXposedHookLoadPackage {
     @Override
     public void handleLoadPackage(XC_LoadPackage.LoadPackageParam lpparam) {
         if (!"android".equals(lpparam.packageName)) return;
-        Log.i(TAG, "模块已进入 system 进程 v2");
+        Log.i(TAG, "模块已进入 system 进程 v3");
         HandlerThread thread = new HandlerThread("PenRemap");
         thread.start();
         handler = new Handler(thread.getLooper());
+        scheduleHeartbeat(5000);
 
         Class<?> imsClass = XposedHelpers.findClass(
                 "com.android.server.input.InputManagerService", lpparam.classLoader);
@@ -63,6 +64,12 @@ public class PenRemapHook implements IXposedHookLoadPackage {
                 });
     }
 
+    private void scheduleHeartbeat(long delayMs) {
+        handler.postDelayed(() -> {
+            boolean ok = refreshConfigIfStale();
+            scheduleHeartbeat(ok ? 30000 : 5000);
+        }, delayMs);
+    }
     private boolean handlePenKey(KeyEvent event) {
         refreshConfigIfStale();
         if (!enabled) return false;
@@ -159,26 +166,28 @@ public class PenRemapHook implements IXposedHookLoadPackage {
         return "global";
     }
 
-    private void refreshConfigIfStale() {
+    private boolean refreshConfigIfStale() {
         long now = SystemClock.uptimeMillis();
-        if (now - lastRefresh < 1000) return;
+        if (now - lastRefresh < 1000) return true;
         lastRefresh = now;
         try {
             if (context == null) {
                 Class<?> at = Class.forName("android.app.ActivityThread");
                 context = (Context) at.getMethod("currentApplication").invoke(null);
-                if (context == null) return;
+                if (context == null) return false;
             }
             Bundle b = context.getContentResolver().call(CONFIG_URI, "getConfig", null, null);
-            if (b == null) return;
+            if (b == null) return false;
             enabled = b.getBoolean("enabled", true);
             longPressMs = b.getInt("longPressMs", 400);
             configs.clear();
             for (String k : b.keySet()) {
                 if (k.startsWith("cfg:")) configs.put(k.substring(4), b.getString(k));
             }
+            return true;
         } catch (Throwable t) {
-            Log.e(TAG, "读配置失败", t);
+            Log.w(TAG, "读配置失败（稍后重试）: " + t.getMessage());
+            return false;
         }
     }
 

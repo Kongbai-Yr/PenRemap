@@ -15,6 +15,7 @@ public class ConfigProvider extends ContentProvider {
     public Bundle call(String method, String arg, Bundle extras) {
         Bundle out = new Bundle();
         SharedPreferences main = getContext().getSharedPreferences("penremap", 0);
+        main.edit().putLong("lastHeartbeat", System.currentTimeMillis()).apply();
         out.putBoolean("enabled", main.getBoolean("enabled", true));
         out.putInt("longPressMs", main.getInt("longPressMs", 400));
         SharedPreferences cfg = getContext().getSharedPreferences("penremap_config", 0);
